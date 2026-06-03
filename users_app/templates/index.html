@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C+R Users</title>
+    <link rel="stylesheet" href="{% static 'css/style.css'%}">
+</head>
+<body>
+
+    <h1>All the Users</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.first_name }} {{ user.last_name }}</td>
+                <td>{{ user.email_address }}</td>
+                <td>{{ user.age }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="text-align:center; color:#888;">No users yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h2>Add a User</h2>
+
+    <form action="{% url 'create_user' %}"" method="POST">
+        {% csrf_token %}
+        <div class="form-grid">
+            <label>First Name <input type="text" name="first_name" required></label>
+            <label>Last Name  <input type="text" name="last_name"  required></label>
+            <label>Email      <input type="email" name="email" required></label>
+            <label>Age        <input type="number" name="age" min="0" required></label>
+        </div>
+        <div class="form-submit">
+            <button type="submit">Add</button>
+        </div>
+    </form>
+
+</body>
+</html>
